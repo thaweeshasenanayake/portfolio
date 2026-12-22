@@ -1,0 +1,103 @@
+.section {
+  background: var(--band);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 20px 56px;
+}
+
+.path {
+  margin-top: clamp(28px, 4vw, 52px);
+}
+
+.path li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2.2fr);
+  align-items: baseline;
+  gap: 4px 32px;
+  padding: 22px clamp(16px, 2vw, 28px);
+  border-radius: 12px;
+  animation: visit 7.5s infinite;
+}
+
+/* Each stop lights up in turn, as if the request were passing through it. */
+@keyframes visit {
+  0%,
+  22%,
+  100% {
+    background: transparent;
+  }
+
+  4%,
+  14% {
+    background: var(--tile-fill);
+  }
+}
+
+.path h3 {
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.tools {
+  margin-bottom: 4px;
+  font-size: clamp(20px, 2.1vw, 28px);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  margin-top: 36px;
+  padding-inline: clamp(16px, 2vw, 28px);
+}
+
+.more h3 {
+  font-size: 17px;
+}
+
+.more ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.more li {
+  padding: 5px 14px;
+  border: 1px solid var(--frame);
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+@media (max-width: 860px) {
+  .head,
+  .path li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .path li,
+  .more {
+    padding-inline: 16px;
+  }
+
+  .path {
+    margin-inline: -16px;
+  }
+
+  .more {
+    padding-inline: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .path li {
+    animation: none;
+  }
+}

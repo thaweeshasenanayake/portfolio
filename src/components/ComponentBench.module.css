@@ -1,5 +1,5 @@
 .section {
-  background: var(--tint);
+  background: var(--band);
 }
 
 .head {
@@ -22,7 +22,9 @@
   place-items: center;
   min-height: 400px;
   padding: 56px 24px;
-  background: #fff radial-gradient(#0b103033 1px, transparent 1.2px) 0 0 / 20px 20px;
+  background: var(--tile)
+    radial-gradient(color-mix(in srgb, var(--on-tile), transparent 78%) 1px, transparent 1.2px) 0
+    0 / 20px 20px;
 }
 
 .card {
@@ -73,8 +75,8 @@
   left: 50%;
   padding: 0 8px;
   border-radius: 4px;
-  background: var(--ink);
-  color: #fff;
+  background: var(--deep);
+  color: var(--on-deep);
   font-size: 14px;
   line-height: 24px;
   white-space: nowrap;
@@ -86,8 +88,8 @@
   align-content: center;
   gap: 20px;
   padding: clamp(20px, 3vw, 36px);
-  background: var(--ink);
-  color: #fff;
+  background: var(--deep);
+  color: var(--on-deep);
 }
 
 .controls legend {
@@ -100,7 +102,7 @@
 .controls fieldset > div {
   display: flex;
   overflow: hidden;
-  border: 1.5px solid #ffffff99;
+  border: 1.5px solid color-mix(in srgb, var(--on-deep), transparent 45%);
   border-radius: 8px;
 }
 
@@ -116,8 +118,8 @@
 }
 
 .controls label:has(:checked) {
-  background: #fff;
-  color: var(--ink);
+  background: var(--on-deep);
+  color: var(--deep);
 }
 
 .controls label:has(:focus-visible) {
@@ -140,7 +142,7 @@
   padding: 16px;
   overflow-x: auto;
   border-radius: 8px;
-  background: #1a2150;
+  background: color-mix(in srgb, var(--on-deep), var(--deep) 90%);
   font:
     14px/1.6 ui-monospace,
     Menlo,

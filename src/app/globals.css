@@ -1,12 +1,6 @@
-/* The whole palette lives here. Change these to recolour the site. */
+@import "./palettes.css";
+
 :root {
-  --ink: #0b1030;
-  --brand: #1f3dff;
-  --brand-deep: #1229c4;
-  --tint: #dfe5ff;
-  --accent: #ff6b2c;
-  --paper: #ffffff;
-  --line: #0b103026;
   --focus: var(--accent);
 }
 
@@ -21,8 +15,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--page);
+  color: var(--text);
   font:
     17px/1.55 var(--font-text),
     system-ui,
@@ -94,7 +88,7 @@ a {
   border: 0;
   border-radius: 999px;
   background: var(--accent);
-  color: var(--ink);
+  color: var(--on-accent);
   font:
     700 17px/1.2 var(--font-text),
     system-ui,
@@ -105,7 +99,7 @@ a {
 }
 
 .button:hover {
-  background: #ff8a57;
+  background: color-mix(in oklab, var(--accent), white 22%);
 }
 
 @media (prefers-reduced-motion: reduce) {

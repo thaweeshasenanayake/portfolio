@@ -179,7 +179,7 @@ export function DashboardTiles({ phase }: { phase: Phase }) {
           >
             <motion.path
               d={`${line}L100 100L0 100Z`}
-              fill="var(--tint)"
+              fill="var(--tile-fill)"
               variants={{
                 broken: { opacity: 0 },
                 rescued: { opacity: 1, transition: { duration: 0.6, delay: landed(3) + 0.6 } },
@@ -188,7 +188,7 @@ export function DashboardTiles({ phase }: { phase: Phase }) {
             <motion.path
               d={line}
               fill="none"
-              stroke="var(--brand)"
+              stroke="var(--tile-mark)"
               strokeWidth="4"
               strokeLinejoin="round"
               vectorEffect="non-scaling-stroke"

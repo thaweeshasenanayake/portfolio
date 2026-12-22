@@ -11,6 +11,7 @@ import {
 import { useEffect, useState, type PointerEvent } from "react";
 import { profile } from "@/lib/profile";
 import { DashboardTiles } from "./DashboardTiles";
+import { Logo } from "./Logo";
 import styles from "./Hero.module.css";
 
 export type Phase = "broken" | "rescued";
@@ -71,12 +72,13 @@ export function Hero() {
       >
         <header className={`wrap ${styles.header}`}>
           <a className={styles.name} href="#top">
+            <Logo />
             {profile.name}
           </a>
           <nav aria-label="Main">
-            <a href="#demos">Demos</a>
+            <a href="#services">Services</a>
             <a href="#work">Work</a>
-            <a href="#experience">Experience</a>
+            <a href="#technologies">Technologies</a>
             <a href="#contact">Contact</a>
           </nav>
         </header>
@@ -101,8 +103,8 @@ export function Hero() {
               I&apos;m a senior software engineer working in React, Next.js and TypeScript. I
               started out in graphic design, so I care how a screen looks as much as how it runs.
             </p>
-            <a className="button" href={profile.upwork}>
-              Hire me on Upwork
+            <a className="button" href="#contact">
+              Contact me
             </a>
           </div>
         </div>

@@ -7,9 +7,9 @@ const settings = {
   density: { compact: 16, regular: 24, roomy: 36 },
   corners: { square: 0, soft: 12, round: 28 },
   tone: {
-    light: ["#dfe5ff", "#0b1030"],
-    orange: ["#ff6b2c", "#0b1030"],
-    blue: ["#1f3dff", "#ffffff"],
+    calm: ["var(--tile-fill)", "var(--on-tile)"],
+    accent: ["var(--accent)", "var(--on-accent)"],
+    strong: ["var(--tile-3)", "var(--on-tile-3)"],
   },
 } as const;
 
@@ -29,7 +29,7 @@ export function ComponentBench() {
   const [choices, setChoices] = useState<Choices>({
     density: "regular",
     corners: "soft",
-    tone: "light",
+    tone: "calm",
   });
 
   const padding = settings.density[choices.density];

@@ -46,10 +46,10 @@ export function Experience() {
             </p>
           </div>
           <div>
-            <h3>What I work with</h3>
+            <h3>How I work</h3>
             <p>
-              React, Next.js, TypeScript, Redux Toolkit, Tailwind CSS and Material UI. Behind the
-              screen: REST APIs, ASP.NET Core, SQL Server and Azure.
+              You get clear updates, readable code and honest timelines. I work closely with QA and
+              delivery so each release goes out reliably.
             </p>
           </div>
           <div>

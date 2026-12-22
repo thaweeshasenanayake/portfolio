@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Anybody, Hanken_Grotesk } from "next/font/google";
+import { PaletteSwitcher } from "@/components/PaletteSwitcher";
+import { palette } from "@/lib/brand";
 import "./globals.css";
 
 const display = Anybody({
@@ -21,8 +23,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${text.variable}`}>
-      <body>{children}</body>
+    <html lang="en" data-palette={palette} className={`${display.variable} ${text.variable}`}>
+      <body>
+        {children}
+        {process.env.NODE_ENV === "development" && <PaletteSwitcher />}
+      </body>
     </html>
   );
 }

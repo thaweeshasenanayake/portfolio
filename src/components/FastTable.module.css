@@ -28,7 +28,7 @@
 
 .panel {
   overflow: hidden;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--frame);
   border-radius: 14px;
 }
 
@@ -37,16 +37,16 @@
   flex-wrap: wrap;
   gap: 12px;
   padding: 14px;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 2px solid var(--frame);
 }
 
 .controls input[type="search"] {
   flex: 1 1 200px;
   height: 47px;
   padding: 0 14px;
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--frame);
   border-radius: 8px;
-  background: #fff;
+  background: transparent;
   color: inherit;
   font:
     16px var(--font-text),
@@ -54,13 +54,14 @@
 }
 
 .controls input::placeholder {
-  color: #4c5170;
+  color: inherit;
+  opacity: 0.7;
 }
 
 .modes {
   display: flex;
   overflow: hidden;
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--frame);
   border-radius: 8px;
 }
 
@@ -79,8 +80,8 @@
 }
 
 .modes button[aria-pressed="true"] {
-  background: var(--ink);
-  color: #fff;
+  background: var(--text);
+  color: var(--page);
 }
 
 .modes button:focus-visible {
@@ -126,7 +127,7 @@
 
 .count {
   padding: 11px 16px;
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--frame);
   font-size: 14px;
 }
 

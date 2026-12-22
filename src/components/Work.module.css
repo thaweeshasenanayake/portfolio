@@ -1,6 +1,6 @@
 .section {
-  background: var(--ink);
-  color: #fff;
+  background: var(--deep);
+  color: var(--on-deep);
 }
 
 .layout {
@@ -21,19 +21,19 @@
   padding: 3px 12px;
   border-radius: 999px;
   background: var(--accent);
-  color: var(--ink);
+  color: var(--on-accent);
   font-size: 15px;
   font-weight: 700;
 }
 
 .layout ul {
   margin-top: 22px;
-  border-top: 1.5px solid #ffffff55;
+  border-top: 1.5px solid color-mix(in srgb, var(--on-deep), transparent 68%);
 }
 
 .layout li {
   padding: 11px 0;
-  border-bottom: 1.5px solid #ffffff55;
+  border-bottom: 1.5px solid color-mix(in srgb, var(--on-deep), transparent 68%);
 }
 
 @media (max-width: 860px) {

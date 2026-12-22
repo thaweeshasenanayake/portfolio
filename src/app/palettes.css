@@ -1,0 +1,94 @@
+/* Brand palettes. `src/lib/brand.ts` picks the one the site uses. */
+
+[data-palette="graphite"] {
+  color-scheme: dark;
+  --page: #121619;
+  --text: #edf1ef;
+  --band: #1a2024;
+  --line: #edf1ef24;
+  --frame: #edf1ef55;
+  --hero: #121619;
+  --on-hero: #edf1ef;
+  --deep: #0a0d0f;
+  --on-deep: #edf1ef;
+  --brand: #7fd1bf;
+  --accent: #7fd1bf;
+  --on-accent: #0c1a17;
+  --tile: #1f262b;
+  --on-tile: #edf1ef;
+  --tile-2: #7fd1bf;
+  --on-tile-2: #0c1a17;
+  --tile-3: #edf1ef;
+  --on-tile-3: #121619;
+  --tile-fill: #2b3b3c;
+  --tile-mark: #7fd1bf;
+  --tile-soft: #4d6a68;
+  --art-back: #24393a;
+  --art-body: #37454b;
+  --art-edge: #5b6d74;
+  --art-key: #a9b9bb;
+  --art-paper: #edf1ef;
+  --art-shadow: #040607;
+}
+
+[data-palette="forest"] {
+  color-scheme: light;
+  --page: #fcfdfa;
+  --text: #17271f;
+  --band: #e9f0e8;
+  --line: #17271f24;
+  --frame: #17271f;
+  --hero: #173a2d;
+  --on-hero: #f3f7ef;
+  --deep: #173a2d;
+  --on-deep: #f3f7ef;
+  --brand: #22704f;
+  --accent: #e6cb72;
+  --on-accent: #17271f;
+  --tile: #fcfdfa;
+  --on-tile: #17271f;
+  --tile-2: #e6cb72;
+  --on-tile-2: #17271f;
+  --tile-3: #0d241b;
+  --on-tile-3: #f3f7ef;
+  --tile-fill: #dcebdd;
+  --tile-mark: #22704f;
+  --tile-soft: #a3c7ae;
+  --art-back: #2a5d49;
+  --art-body: #0d241b;
+  --art-edge: #3f7a62;
+  --art-key: #a3c7ae;
+  --art-paper: #e9f0e8;
+  --art-shadow: #08170f;
+}
+
+[data-palette="mono"] {
+  color-scheme: light;
+  --page: #ffffff;
+  --text: #161616;
+  --band: #f2f2f1;
+  --line: #16161624;
+  --frame: #161616;
+  --hero: #e9e9e7;
+  --on-hero: #161616;
+  --deep: #161616;
+  --on-deep: #ffffff;
+  --brand: #cf3a26;
+  --accent: #f0604a;
+  --on-accent: #161616;
+  --tile: #ffffff;
+  --on-tile: #161616;
+  --tile-2: #f0604a;
+  --on-tile-2: #161616;
+  --tile-3: #161616;
+  --on-tile-3: #ffffff;
+  --tile-fill: #ececea;
+  --tile-mark: #161616;
+  --tile-soft: #bdbdb9;
+  --art-back: #333333;
+  --art-body: #5a5a58;
+  --art-edge: #868683;
+  --art-key: #d4d4d0;
+  --art-paper: #f2f2f1;
+  --art-shadow: #000000;
+}
