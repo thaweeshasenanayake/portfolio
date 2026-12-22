@@ -1,0 +1,115 @@
+/* The whole palette lives here. Change these to recolour the site. */
+:root {
+  --ink: #0b1030;
+  --brand: #1f3dff;
+  --brand-deep: #1229c4;
+  --tint: #dfe5ff;
+  --accent: #ff6b2c;
+  --paper: #ffffff;
+  --line: #0b103026;
+  --focus: var(--accent);
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    17px/1.55 var(--font-text),
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display), "Arial Black", sans-serif;
+  font-weight: 800;
+  font-stretch: 118%;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(29px, 4vw, 52px);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: min(1240px, 100% - max(32px, 8vw));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(60px, 8vw, 116px);
+}
+
+.note {
+  font-size: 14px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 10px 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--ink);
+  font:
+    700 17px/1.2 var(--font-text),
+    system-ui,
+    sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.button:hover {
+  background: #ff8a57;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
