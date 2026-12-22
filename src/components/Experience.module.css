@@ -33,7 +33,7 @@
 }
 
 .roles li:first-child i {
-  background: var(--accent);
+  background: var(--spark);
 }
 
 .facts {

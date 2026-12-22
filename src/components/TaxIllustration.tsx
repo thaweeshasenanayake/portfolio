@@ -19,7 +19,7 @@ export function TaxIllustration() {
           stroke="var(--art-body)"
           strokeWidth="3"
         />
-        <circle cx="147" cy="141" r="33" fill="var(--accent)" />
+        <circle cx="147" cy="141" r="33" fill="var(--spark)" />
         <text
           x="147"
           y="157"
@@ -39,7 +39,7 @@ export function TaxIllustration() {
         fill="var(--art-edge)"
       />
       <rect x="246" y="76" width="202" height="76" rx="10" fill="var(--art-paper)" />
-      <rect x="262" y="96" width="74" height="12" rx="6" fill="var(--accent)" />
+      <rect x="262" y="96" width="74" height="12" rx="6" fill="var(--spark)" />
       <rect x="262" y="118" width="170" height="16" rx="8" fill="var(--art-body)" />
       <g fill="var(--art-key)">
         <rect x="246" y="172" width="58" height="46" rx="10" />
@@ -58,7 +58,7 @@ export function TaxIllustration() {
         strokeWidth="6"
         strokeLinecap="round"
       />
-      <rect x="246" y="346" width="130" height="34" rx="10" fill="var(--accent)" />
+      <rect x="246" y="346" width="130" height="34" rx="10" fill="var(--spark)" />
       <g transform="rotate(6 520 320)">
         <path
           d="M438 236h166v176l-14-10-14 10-14-10-14 10-14-10-14 10-14-10-14 10-14-10-14 10-13-10-13 10z"
@@ -71,7 +71,7 @@ export function TaxIllustration() {
         />
         <rect x="456" y="256" width="78" height="12" rx="6" fill="var(--art-body)" />
         <rect x="456" y="288" width="130" height="18" rx="4" fill="var(--art-back)" />
-        <rect x="456" y="316" width="86" height="18" rx="4" fill="var(--accent)" />
+        <rect x="456" y="316" width="86" height="18" rx="4" fill="var(--spark)" />
         <rect x="456" y="344" width="44" height="18" rx="4" fill="var(--art-body)" />
       </g>
     </svg>

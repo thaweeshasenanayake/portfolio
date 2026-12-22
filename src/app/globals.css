@@ -1,7 +1,7 @@
-@import "./palettes.css";
+@import "./theme.css";
 
 :root {
-  --focus: var(--accent);
+  --focus: var(--spark);
 }
 
 * {
@@ -11,6 +11,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 76px;
 }
 
 body {
@@ -53,7 +54,7 @@ h2 {
 }
 
 h2 {
-  font-size: clamp(29px, 4vw, 52px);
+  font-size: clamp(27px, 3.2vw, 42px);
 }
 
 a {
@@ -96,6 +97,11 @@ a {
   text-decoration: none;
   cursor: pointer;
   transition: background 0.2s;
+}
+
+.button:disabled {
+  opacity: 0.7;
+  cursor: wait;
 }
 
 .button:hover {

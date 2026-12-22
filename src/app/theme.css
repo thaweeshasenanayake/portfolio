@@ -1,0 +1,40 @@
+/* The brand colours. Everything on the site takes its colour from here. */
+:root {
+  color-scheme: light;
+
+  /* Pages and text */
+  --page: #ffffff;
+  --band: #f3f6fb;
+  --text: #1b2f55;
+  --line: #1b2f551f;
+  --frame: #1b2f5540;
+
+  /* Navy panels */
+  --deep: #213a68;
+  --on-deep: #ffffff;
+
+  /* Highlights */
+  --brand: #2b579a;
+  --accent: #213a68;
+  --on-accent: #ffffff;
+  --spark: #5b8fd6;
+
+  /* Dashboard tiles */
+  --tile: #ffffff;
+  --on-tile: #1b2f55;
+  --tile-2: #213a68;
+  --on-tile-2: #ffffff;
+  --tile-3: #dbe6f6;
+  --on-tile-3: #1b2f55;
+  --tile-fill: #e3ecf8;
+  --tile-mark: #2b579a;
+  --tile-soft: #a9c2e4;
+
+  /* Tax illustration */
+  --art-back: #dbe6f6;
+  --art-body: #213a68;
+  --art-edge: #46669f;
+  --art-key: #a9c2e4;
+  --art-paper: #f3f6fb;
+  --art-shadow: #1b2f5533;
+}

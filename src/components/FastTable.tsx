@@ -66,10 +66,10 @@ export function FastTable() {
   const first = Math.max(0, Math.floor(scrollTop / ROW_HEIGHT) - ROWS_ABOVE);
 
   return (
-    <section className="section" id="demos">
+    <section className="section">
       <div className={`wrap ${styles.layout}`}>
         <div>
-          <h2>Slow tables can be fast</h2>
+          <h2>Large tables that stay fast</h2>
           <p className={styles.lead}>
             Search these 5,000 orders. The table draws only the rows you can see, so it answers
             while you type. Switch to “Every row” to feel the difference.

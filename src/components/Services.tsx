@@ -5,7 +5,7 @@ export function Services() {
   return (
     <section className="section" id="services">
       <div className={`wrap ${styles.layout}`}>
-        <h2>What I can do for you</h2>
+        <h2>Services</h2>
         <ul>
           {services.map(({ title, text }) => (
             <li key={title}>

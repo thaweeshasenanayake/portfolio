@@ -9,14 +9,22 @@ export function Contact() {
       <div className="wrap">
         <div className={styles.layout}>
           <div>
-            <h2>Tell me what you want to build</h2>
+            <h2>Contact</h2>
             <p className={styles.lead}>
-              Send a short description. I&apos;ll reply with how I would approach it.
+              Write to me about a project, a role or a question. Messages from this form come
+              straight to me.
             </p>
             <a className={styles.email} href={`mailto:${profile.email}`}>
               {profile.email}
             </a>
-            <CopyEmail />
+            <div className={styles.actions}>
+              <CopyEmail />
+              {profile.whatsapp && (
+                <a className={styles.pill} href={`https://wa.me/${profile.whatsapp}`}>
+                  Message on WhatsApp
+                </a>
+              )}
+            </div>
             <ul className={styles.links}>
               <li>
                 <a href={profile.linkedin}>LinkedIn</a>
@@ -32,7 +40,9 @@ export function Contact() {
           <ContactForm />
         </div>
         <div className={`note ${styles.end}`}>
-          <span>{profile.name}, Sri Lanka</span>
+          <span>
+            {profile.name}, {profile.location}
+          </span>
           <a href="#top">Back to top</a>
         </div>
       </div>

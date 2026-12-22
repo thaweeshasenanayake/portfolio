@@ -5,7 +5,7 @@
 }
 
 .tile {
-  fill: var(--accent);
+  fill: var(--spark);
   transform: translate(1px, -1px) rotate(11deg);
   transform-box: fill-box;
   transform-origin: center;

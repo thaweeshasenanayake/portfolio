@@ -53,7 +53,7 @@ export function ComponentBench() {
     <section className={`section ${styles.section}`}>
       <div className="wrap">
         <div className={styles.head}>
-          <h2>The design survives the build</h2>
+          <h2>Design systems in code</h2>
           <p>
             Spacing, corners and colour stay as decisions in the code, not one-off numbers. Change a
             setting and see the component and its code move together.

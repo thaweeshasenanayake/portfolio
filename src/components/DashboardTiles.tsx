@@ -3,8 +3,10 @@
 import { animate, motion, useReducedMotion, type Variants } from "motion/react";
 import { useEffect, useRef, type ReactNode } from "react";
 import { formatMoney, plans, revenueRise, totalRevenue, weeklyRevenue } from "@/lib/sampleData";
-import type { Phase } from "./Hero";
+
 import styles from "./DashboardTiles.module.css";
+
+export type Phase = "broken" | "rescued";
 
 /** How far a tile has drifted from its grid slot, relative to its own size. */
 type Drift = { x: string; y: string; rotate: number; order: number };
@@ -169,7 +171,7 @@ export function DashboardTiles({ phase }: { phase: Phase }) {
           </table>
         }
       >
-        <h2 className={styles.finding}>Weekly revenue is up {revenueRise}% since September</h2>
+        <h3 className={styles.finding}>Weekly revenue is up {revenueRise}% since September</h3>
         <div className={styles.plot}>
           <svg
             viewBox="0 0 100 100"

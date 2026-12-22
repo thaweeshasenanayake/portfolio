@@ -18,7 +18,7 @@ export function CopyEmail() {
   };
 
   return (
-    <button type="button" className={styles.copy} onClick={copy} aria-live="polite">
+    <button type="button" className={styles.pill} onClick={copy} aria-live="polite">
       {label}
     </button>
   );

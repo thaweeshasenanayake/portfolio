@@ -10,7 +10,7 @@ export function Experience() {
   return (
     <section className="section" id="experience">
       <div className="wrap">
-        <h2>Four years, from intern to senior</h2>
+        <h2>Experience</h2>
         <MotionConfig reducedMotion="user">
           <ol className={styles.roles}>
             {roles.map(({ title, dates, start, months }, index) => (

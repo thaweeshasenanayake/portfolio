@@ -1,6 +1,10 @@
 export const profile = {
   name: "Thaweesha Senanayake",
+  role: "Senior Software Engineer",
+  location: "Sri Lanka",
   email: "thaweeshasenanayake@gmail.com",
+  /** International format, digits only. The WhatsApp button appears once this is filled in. */
+  whatsapp: "",
   linkedin: "https://www.linkedin.com/in/thaweeshasenanayake",
   github: "https://github.com/thaweeshasenanayake",
   upwork: "https://www.upwork.com/freelancers/~012e88dadff8da16ba",
@@ -24,42 +28,6 @@ export const services = [
     text: "Your frontend wired to REST APIs, with .NET experience on the other side too.",
   },
 ];
-
-/** The path of one request, in order. */
-export const stack = [
-  {
-    step: "Someone clicks Save",
-    layer: "Interface",
-    tools: ["React", "Next.js", "TypeScript"],
-    text: "Where most of my work happens: pages, forms, tables and the architecture that holds them together.",
-  },
-  {
-    step: "The button responds",
-    layer: "Design system",
-    tools: ["Tailwind CSS", "Material UI", "Figma"],
-    text: "Shared components that match the design file, so every screen looks like the same product.",
-  },
-  {
-    step: "The change is tracked",
-    layer: "State and data",
-    tools: ["Redux Toolkit", "RTK Query"],
-    text: "One place for app state, with loading, caching and errors handled the same way everywhere.",
-  },
-  {
-    step: "The server checks it",
-    layer: "API",
-    tools: ["ASP.NET Core", "C#", "REST"],
-    text: "I can read and change the backend as well, so frontend work doesn't stall waiting for an endpoint.",
-  },
-  {
-    step: "The record is stored",
-    layer: "Database and cloud",
-    tools: ["SQL Server", "Azure"],
-    text: "Where the data lives and the app runs. This is the area I'm deepening now.",
-  },
-];
-
-export const alsoUsed = ["Vite", "Auth0", "Formik", "Yup", "Motion", "Git", "Adobe Illustrator"];
 
 /** `start` and `months` count from November 2022. */
 export const roles = [

@@ -1,49 +1,71 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useTransition, type FormEvent } from "react";
+import { sendMessage } from "@/app/actions";
+import { limits, type SendResult } from "@/lib/contact";
 import { profile } from "@/lib/profile";
 import styles from "./Contact.module.css";
 
-const topics = ["A new project", "Fixing an existing app", "A job opportunity", "Something else"];
+const replies: Record<SendResult, string> = {
+  sent: "Thank you. Your message is in my inbox, and I'll reply by email.",
+  invalid: "Please check your name, email address and message, then send it again.",
+  unavailable: "Direct sending isn't available right now. You can send the same message by email.",
+  failed: "Your message didn't go through. Try again, or send the same message by email.",
+};
 
-/** Writes the message into the visitor's own email app, so nothing is stored here. */
 export function ContactForm() {
-  const [opened, setOpened] = useState(false);
+  const [result, setResult] = useState<SendResult | null>(null);
+  const [emailLink, setEmailLink] = useState("");
+  const [sending, startSending] = useTransition();
 
-  const compose = (event: FormEvent<HTMLFormElement>) => {
+  const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const subject = `${form.get("topic")} from ${form.get("name")}`;
-    const body = `${form.get("message")}\n\n${form.get("name")}`;
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setOpened(true);
+    const element = event.currentTarget;
+    const form = new FormData(element);
+
+    startSending(async () => {
+      let outcome: SendResult;
+      try {
+        outcome = await sendMessage(form);
+      } catch {
+        outcome = "failed";
+      }
+      if (outcome === "sent") element.reset();
+      setEmailLink(
+        `mailto:${profile.email}?subject=${encodeURIComponent(`Message from ${form.get("name")}`)}&body=${encodeURIComponent(String(form.get("message")))}`,
+      );
+      setResult(outcome);
+    });
   };
 
   return (
-    <form className={styles.form} onSubmit={compose}>
-      <label>
-        Your name
-        <input name="name" autoComplete="name" required />
-      </label>
-      <label>
-        What is it about?
-        <select name="topic">
-          {topics.map((topic) => (
-            <option key={topic}>{topic}</option>
-          ))}
-        </select>
-      </label>
+    <form className={styles.form} onSubmit={submit}>
+      <div className={styles.pair}>
+        <label>
+          Your name
+          <input name="name" autoComplete="name" maxLength={limits.name} required />
+        </label>
+        <label>
+          Your email
+          <input name="email" type="email" autoComplete="email" maxLength={limits.email} required />
+        </label>
+      </div>
       <label>
         Message
-        <textarea name="message" rows={5} required />
+        <textarea name="message" rows={6} maxLength={limits.text} required />
       </label>
-      <button type="submit" className="button">
-        Open in my email app
+      <input className={styles.trap} name="website" tabIndex={-1} autoComplete="off" aria-hidden />
+      <button type="submit" className="button" disabled={sending}>
+        {sending ? "Sending..." : "Send message"}
       </button>
-      <p className="note" role="status">
-        {opened
-          ? `Your email app should now have the message ready to send. If it didn't open, write to ${profile.email}.`
-          : "You can check the message in your email app before you send it."}
+      <p role="status">
+        {result && replies[result]}
+        {(result === "unavailable" || result === "failed") && (
+          <>
+            {" "}
+            <a href={emailLink}>Open in my email app</a>
+          </>
+        )}
       </p>
     </form>
   );
