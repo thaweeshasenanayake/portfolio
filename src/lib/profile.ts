@@ -10,6 +10,14 @@ export const profile = {
   upwork: "https://www.upwork.com/freelancers/~012e88dadff8da16ba",
 };
 
+/** Shown beside the introduction on the home screen. */
+export const highlights = [
+  { label: "Experience", value: "4+ years building web applications" },
+  { label: "Current role", value: "Leading frontend development and architecture" },
+  { label: "Education", value: "Software Engineering, Open University of Sri Lanka" },
+  { label: "Location", value: "Sri Lanka, working with US-based teams" },
+];
+
 export const services = [
   {
     title: "Dashboards and admin panels",

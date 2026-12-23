@@ -1,7 +1,3 @@
-.section {
-  background: var(--band);
-}
-
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);

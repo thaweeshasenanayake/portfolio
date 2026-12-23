@@ -1,27 +1,30 @@
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 48px clamp(40px, 6vw, 96px);
-  padding-block: clamp(36px, 6vw, 84px);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 44px clamp(40px, 6vw, 96px);
+  padding-block: clamp(32px, 4.6vw, 64px) clamp(48px, 6vw, 88px);
+}
+
+.intro {
+  align-self: center;
 }
 
 .hero h1 {
-  font-size: clamp(33px, 4.6vw, 62px);
+  margin-top: 14px;
+  font-size: clamp(34px, 5vw, 68px);
 }
 
 .role {
-  margin-top: 16px;
   color: var(--brand);
-  font-size: clamp(20px, 2vw, 26px);
+  font-size: clamp(18px, 1.7vw, 22px);
   font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  line-height: 1.3;
 }
 
 .summary {
   max-width: 54ch;
-  margin-top: 22px;
+  margin-top: 24px;
   font-size: 18px;
 }
 
@@ -30,7 +33,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 26px;
-  margin-top: 30px;
+  margin-top: 32px;
 }
 
 .actions a:not(:global(.button)) {
@@ -38,65 +41,42 @@
   font-weight: 650;
 }
 
-.mark {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(8px, 0.9vw, 12px);
-}
-
-.tile {
-  display: grid;
-  aspect-ratio: 1;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--band);
-}
-
-.tile img {
-  width: 50%;
-  height: 50%;
-}
-
-.years,
-.now {
+.panel {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  grid-row: 2 / 6;
-  padding: clamp(14px, 1.7vw, 24px);
+  margin: 0;
+  padding: clamp(10px, 1.4vw, 20px) clamp(22px, 2.8vw, 40px);
   border-radius: 14px;
-  font-size: clamp(15px, 1.3vw, 17px);
-  line-height: 1.4;
-}
-
-.years {
-  grid-column: 1 / 3;
   background: var(--deep);
   color: var(--on-deep);
 }
 
-.now {
-  grid-column: 4 / 6;
-  background: var(--tile-3);
+.panel div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 20px;
 }
 
-.years strong,
-.now strong {
-  margin-bottom: 6px;
-  font:
-    800 clamp(34px, 4vw, 54px) / 1 var(--font-display),
-    sans-serif;
-  font-stretch: 112%;
-  letter-spacing: -0.03em;
+.panel div + div {
+  border-top: 1px solid color-mix(in srgb, var(--on-deep), transparent 80%);
 }
 
-@media (max-width: 700px) {
+.panel dt {
+  color: color-mix(in srgb, var(--on-deep), transparent 22%);
+  font-size: 15px;
+}
+
+.panel dd {
+  margin: 0;
+  font-size: clamp(18px, 1.5vw, 20px);
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+@media (max-width: 860px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .mark {
-    max-width: 520px;
   }
 }

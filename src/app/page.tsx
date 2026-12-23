@@ -16,8 +16,8 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <Technologies />
         <Experience />
+        <Technologies />
         <Work />
         <Services />
         <ReportRedesign />

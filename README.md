@@ -11,7 +11,6 @@ npm run dev
 - `src/lib/technologies.ts` holds the technologies and their logos.
 - `src/lib/profile.ts` holds links, services, technologies, job history and certifications.
 - `src/lib/sampleData.ts` holds the made-up data behind the demos.
-- `src/components/Hero.tsx` runs the opening animation.
 
 ## Contact form
 

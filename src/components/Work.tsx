@@ -3,7 +3,7 @@ import styles from "./Work.module.css";
 
 export function Work() {
   return (
-    <section className={`section ${styles.section}`} id="work">
+    <section className="section" id="work">
       <div className={`wrap ${styles.layout}`}>
         <TaxIllustration />
         <div>
