@@ -1,115 +1,64 @@
-@import "./theme.css";
+@import "tailwindcss";
 
-:root {
-  --focus: var(--spark);
+/* Brand tokens. Changing a value here changes it across the whole site. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-background: #ffffff;
+  --color-foreground: #1b2f55;
+  --color-muted: #f3f6fb;
+  --color-border: #1b2f551f;
+  --color-border-strong: #1b2f5540;
+  --color-input: #1b2f558c;
+  --color-ring: #5b8fd6;
+
+  --color-primary: #213a68;
+  --color-primary-hover: #375487;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #dbe6f6;
+  --color-secondary-foreground: #1b2f55;
+  --color-accent: #2b579a;
+  --color-highlight: #5b8fd6;
+
+  --color-chart-line: #2b579a;
+  --color-chart-soft: #a9c2e4;
+  --color-chart-fill: #e3ecf8;
+
+  --container-page: 82.5rem;
+  --radius-panel: 0.875rem;
 }
 
-* {
-  box-sizing: border-box;
-  min-width: 0;
+@theme inline {
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --font-display: var(--font-anybody), "Arial Black", sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 76px;
-}
-
-body {
-  margin: 0;
-  background: var(--page);
-  color: var(--text);
-  font:
-    17px/1.55 var(--font-text),
-    system-ui,
-    sans-serif;
-  overflow-x: clip;
-}
-
-h1,
-h2,
-h3,
-p,
-ul,
-ol,
-figure,
-fieldset {
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-ul,
-ol {
-  list-style: none;
-}
-
-h1,
-h2 {
-  font-family: var(--font-display), "Arial Black", sans-serif;
-  font-weight: 800;
-  font-stretch: 118%;
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
-h2 {
-  font-size: clamp(27px, 3.2vw, 42px);
-}
-
-a {
-  color: inherit;
-  text-underline-offset: 0.2em;
-}
-
-:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-.wrap {
-  width: min(1240px, 100% - max(32px, 8vw));
-  margin-inline: auto;
-}
-
-.section {
-  padding-block: clamp(60px, 8vw, 116px);
-}
-
-.note {
-  font-size: 14px;
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 50px;
-  padding: 10px 26px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font:
-    700 17px/1.2 var(--font-text),
-    system-ui,
-    sans-serif;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.button:disabled {
-  opacity: 0.7;
-  cursor: wait;
-}
-
-.button:hover {
-  background: color-mix(in oklab, var(--accent), white 22%);
-}
-
-@media (prefers-reduced-motion: reduce) {
+@layer base {
   html {
-    scroll-behavior: auto;
+    @apply scroll-pt-20 motion-safe:scroll-smooth;
   }
+
+  body {
+    @apply overflow-x-clip bg-background font-sans text-[1.0625rem]/relaxed text-foreground;
+  }
+
+  :focus-visible {
+    @apply rounded-sm outline-3 outline-offset-3 outline-ring;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility text-display {
+  font-family: var(--font-display);
+  font-stretch: 118%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  text-wrap: balance;
 }

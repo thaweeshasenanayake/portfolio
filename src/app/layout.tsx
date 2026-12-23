@@ -1,27 +1,25 @@
 import type { Metadata } from "next";
 import { Anybody, Hanken_Grotesk } from "next/font/google";
+import { siteConfig } from "@/config/site";
 import "./globals.css";
 
-const display = Anybody({
-  variable: "--font-display",
-  subsets: ["latin"],
-  axes: ["wdth"],
-});
-
-const text = Hanken_Grotesk({
-  variable: "--font-text",
-  subsets: ["latin"],
-});
+const anybody = Anybody({ variable: "--font-anybody", subsets: ["latin"], axes: ["wdth"] });
+const hanken = Hanken_Grotesk({ variable: "--font-hanken", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Thaweesha Senanayake | Senior Software Engineer",
-  description:
-    "Senior software engineer specialising in frontend architecture with React, Next.js and TypeScript.",
+  title: `${siteConfig.name} | ${siteConfig.role}`,
+  description: siteConfig.description,
+  authors: [{ name: siteConfig.name, url: siteConfig.links.github }],
+  openGraph: {
+    type: "website",
+    title: `${siteConfig.name} | ${siteConfig.role}`,
+    description: siteConfig.description,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${text.variable}`}>
+    <html lang="en" className={`${anybody.variable} ${hanken.variable}`}>
       <body>{children}</body>
     </html>
   );

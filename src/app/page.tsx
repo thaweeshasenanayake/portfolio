@@ -1,19 +1,20 @@
-import { Certifications } from "@/components/Certifications";
-import { ComponentBench } from "@/components/ComponentBench";
-import { Contact } from "@/components/Contact";
-import { Experience } from "@/components/Experience";
-import { FastTable } from "@/components/FastTable";
-import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
-import { ReportRedesign } from "@/components/ReportRedesign";
-import { Services } from "@/components/Services";
-import { Technologies } from "@/components/Technologies";
-import { Work } from "@/components/Work";
+import { ComponentPlayground } from "@/components/demos/component-playground";
+import { OrdersTable } from "@/components/demos/orders-table";
+import { ReportRedesign } from "@/components/demos/report-redesign";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
+import { Certifications } from "@/components/sections/certifications";
+import { Contact } from "@/components/sections/contact";
+import { Experience } from "@/components/sections/experience";
+import { Hero } from "@/components/sections/hero";
+import { Services } from "@/components/sections/services";
+import { Technologies } from "@/components/sections/technologies";
+import { Work } from "@/components/sections/work";
 
-export default function Home() {
+export default function HomePage() {
   return (
     <div id="top">
-      <Header />
+      <SiteHeader />
       <main>
         <Hero />
         <Experience />
@@ -21,11 +22,12 @@ export default function Home() {
         <Work />
         <Services />
         <ReportRedesign />
-        <FastTable />
-        <ComponentBench />
+        <OrdersTable />
+        <ComponentPlayground />
         <Certifications />
+        <Contact />
       </main>
-      <Contact />
+      <SiteFooter />
     </div>
   );
 }
